@@ -274,7 +274,7 @@
       $("#addU").onclick = () => formU(null);
       $$("[data-eu]").forEach(b => b.onclick = () => formU(s.users.find(u => u.id === b.dataset.eu)));
       $$("[data-du]").forEach(b => b.onclick = () => konfirmasi("Hapus pengguna", "Pengguna ini tidak akan bisa masuk lagi.", () => { s.users = s.users.filter(u => u.id !== b.dataset.du); Store.log("Hapus pengguna", b.dataset.du); H.ok(); App.render(); }, "Hapus", "danger"));
-      $("#bk").onclick = () => { Store.log("Backup data", "unduh"); H.ok(); UI.download("backup-spkk-hd-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(Store.S, null, 2)); };
+      $("#bk").onclick = () => { Store.log("Backup data", "unduh"); H.ok(); UI.download("backup-dialisa-care-" + new Date().toISOString().slice(0, 10) + ".json", JSON.stringify(Store.S, null, 2)); };
       $("#rs").onchange = async e => { try { const d = JSON.parse(await e.target.files[0].text()); if (d.v !== 1 || !d.kasus) throw new Error("Format tidak dikenali"); const ses = s.sesi; localStorage.setItem(Store.KEY, JSON.stringify({ ...d, sesi: ses })); Store.load(); Store.log("Pulihkan data", e.target.files[0].name); H.ok(); toast("Data dipulihkan"); App.render(); } catch (err) { toast("Gagal: " + err.message, "bad"); } };
       $("#rst").onclick = () => konfirmasi("Atur ulang data demo", "Semua perubahan akan hilang.", () => { Store.reset(); App.go("login"); }, "Atur ulang", "danger");
     }

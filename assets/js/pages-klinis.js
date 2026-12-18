@@ -233,7 +233,7 @@
     });
   }
   function keFHIR(p) {
-    const ent = [{ resource: { resourceType: "Patient", id: p.id, identifier: [{ type: { coding: [{ code: "MR" }] }, value: p.rm }, { system: "urn:spkk-hd:kode", value: p.kode }], name: [{ text: p.nama }], gender: p.jk === "P" ? "female" : "male", birthDate: p.tglLahir, telecom: p.hp ? [{ system: "phone", value: p.hp }] : [], address: p.alamat ? [{ text: p.alamat }] : [] } }];
+    const ent = [{ resource: { resourceType: "Patient", id: p.id, identifier: [{ type: { coding: [{ code: "MR" }] }, value: p.rm }, { system: "urn:dialisa-care:kode", value: p.kode }], name: [{ text: p.nama }], gender: p.jk === "P" ? "female" : "male", birthDate: p.tglLahir, telecom: p.hp ? [{ system: "phone", value: p.hp }] : [], address: p.alamat ? [{ text: p.alamat }] : [] } }];
     (p.lab || []).forEach(l => Object.entries(LOINC).forEach(([code, [k, f]]) => { if (l[k] != null) ent.push({ resource: { resourceType: "Observation", status: "final", code: { coding: [{ system: "http://loinc.org", code }] }, subject: { reference: "Patient/" + p.id }, effectiveDateTime: l.tanggal, valueQuantity: { value: +(l[k] / f).toFixed(2) } } }); }));
     H.penilaianPasien(p.id).forEach(pn => { const s = H.skor(pn); ent.push({ resource: { resourceType: "QuestionnaireResponse", status: "completed", subject: { reference: "Patient/" + p.id }, authored: pn.tanggal, item: [{ linkId: "BDI-total", answer: [{ valueInteger: s.bdi.total }] }, { linkId: "HARS-total", answer: [{ valueInteger: s.hars.total }] }, { linkId: "MSPSS-mean", answer: [{ valueDecimal: s.mspss.rata }] }] } }); });
     return { resourceType: "Bundle", type: "collection", timestamp: new Date().toISOString(), entry: ent };

@@ -1,4 +1,8 @@
-# SPKK-HD — Sistem Pendukung Keputusan Klinis Gangguan Psikologis Pasien GGK (Hemodialisis)
+# Dialisa Care
+
+> *Teman setia pasien cuci darah, menjaga ginjal dan jiwa.*
+
+**Dialisa Care**: Sistem Pendukung Keputusan Klinis berbasis Case-Based Reasoning untuk deteksi gangguan psikologis (kecemasan & depresi) pasien gagal ginjal kronis yang menjalani hemodialisis.
 
 Prototipe web (Kelompok 11, Informatika Medis) berbasis tesis Lia Rosmalia (Magister Informatika UII, 2018) dan laporan analisis CDSS kelompok.
 

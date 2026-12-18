@@ -61,7 +61,7 @@ window.App = (function () {
     const lvl = { admin: "Admin", paramedis: "Paramedis", pakar: "Pakar", pasien: "Pasien" }[u.level];
     return `<div class="app ${pasien ? "portal" : ""}">
       <aside class="side" id="side">
-        <div class="brand"><div class="logo"><div class="mark">${ico("kidney", 20)}</div><div><b>SPKK-HD</b><span>Psikologi pasien GGK hemodialisis</span></div></div></div>
+        <div class="brand"><div class="logo"><div class="mark">${ico("kidney", 20)}</div><div><b>Dialisa Care</b><span>Teman setia pasien cuci darah</span></div></div></div>
         <nav class="nav">${items}</nav>
         <div class="who"><b>${esc(u.nama)}</b>${esc(u.jabatan)} · ${lvl}<div style="margin-top:8px"><a href="#/keluar" style="color:#9fd5cb">${ico("out", 14)} Keluar</a></div></div>
       </aside>
@@ -88,7 +88,7 @@ window.App = (function () {
     const view = document.getElementById("view");
     if (!page) { view.innerHTML = `<div class="card"><h2>Halaman tidak ditemukan</h2></div>`; return; }
     document.getElementById("crumb").textContent = page.judul || "";
-    document.title = (page.judul || "SPKK-HD") + " · SPKK Hemodialisis";
+    document.title = (page.judul || "Dialisa Care") + " · Dialisa Care";
     try { page.render(view, { seg, q, u }); } catch (e) { console.error(e); view.innerHTML = `<div class="alert bad"><div><b>Terjadi kesalahan saat memuat halaman.</b>${esc(e.message)}</div></div>`; }
     window.scrollTo(0, 0);
   }
@@ -99,9 +99,10 @@ window.App = (function () {
     const roles = S.users.map(u => `<button class="role" data-u="${u.id}"><span class="av" style="background:${warna[u.level]}">${esc(u.nama.replace(/^(dr\.|Ns\.)\s*/, "").slice(0, 1))}</span><span><b>${esc(u.nama)}</b><small class="muted">${esc(u.jabatan)} · level ${u.level}</small></span></button>`).join("");
     return `<div class="login">
       <section class="art">
-        <div><div class="row" style="gap:12px"><div class="mark" style="width:44px;height:44px;border-radius:12px;background:#2aa395;display:grid;place-items:center">${ico("kidney", 24)}</div><b style="font-family:var(--serif);font-size:18px;color:#fff">SPKK-HD</b></div></div>
+        <div><div class="row" style="gap:12px"><div class="mark" style="width:44px;height:44px;border-radius:12px;background:#2aa395;display:grid;place-items:center">${ico("kidney", 24)}</div><b style="font-family:var(--serif);font-size:18px;color:#fff">Dialisa Care</b></div></div>
         <div>
-          <h1>Sistem Pendukung Keputusan Klinis untuk gangguan psikologis pasien GGK yang menjalani hemodialisis</h1>
+          <h1>Teman setia pasien cuci darah, menjaga ginjal dan jiwa.</h1>
+          <p style="font-weight:500">Sistem Pendukung Keputusan Klinis berbasis Case-Based Reasoning untuk deteksi gangguan psikologis pasien GGK yang menjalani hemodialisis.</p>
           <p>Mengintegrasikan data demografi, klinis dan psikososial pasien (BDI, HARS, MSPSS) dengan basis kasus untuk memperkirakan jenis gangguan (kecemasan/depresi), tingkat keparahan, dan solusi penanganan dini.</p>
           <div class="cycle">${[["Input", "Data pasien & penilaian"], ["Retrieve", "Hitung kemiripan SMC"], ["Reuse", "Pakai solusi kasus termirip"], ["Revise", "Verifikasi pakar"], ["Retain", "Simpan kasus baru"]].map(c => `<div><b>${c[0]}</b>${c[1]}</div>`).join("")}</div>
         </div>
